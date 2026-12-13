@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaPay — Invoice Dashboard</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span>nova<span class="brand-light">pay</span></span></div>
+    <div class="workspace">WORKSPACE <span>⌄</span><small>Nova Studio</small></div>
+    <nav>
+      <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-item" href="#invoices">▤ <span>Invoices</span><b class="count">12</b></a>
+      <a class="nav-item" href="#clients">♙ <span>Clients</span></a>
+      <a class="nav-item" href="#reports">▥ <span>Reports</span></a>
+    </nav>
+    <div class="side-bottom"><div class="help">ⓘ <span>Help & support</span></div><div class="profile"><div class="avatar">PS</div><div><strong>Palak Sharma</strong><small>Workspace admin</small></div><span class="dots">•••</span></div></div>
+  </aside>
+  <main class="main" id="overview">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <strong>Invoices</strong></div><div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><div class="avatar small">PS</div></div></header>
+    <section class="heading"><div><p class="eyebrow">MONDAY, 7 DECEMBER 2026</p><h1>Good morning, Palak <span>✦</span></h1><p class="muted">Here’s what’s happening with your invoices today.</p></div><button class="primary" id="newInvoice">＋ Create invoice</button></section>
+    <section class="stats">
+      <article class="stat"><div class="stat-top">Total revenue <span class="stat-icon purple">↗</span></div><strong>₹2,48,500</strong><small class="positive">↑ 12.8% <em>vs last month</em></small></article>
+      <article class="stat"><div class="stat-top">Paid invoices <span class="stat-icon green">✓</span></div><strong>24</strong><small class="positive">↑ 8.2% <em>vs last month</em></small></article>
+      <article class="stat"><div class="stat-top">Pending payments <span class="stat-icon amber">◷</span></div><strong>₹64,200</strong><small class="muted">Across 8 invoices</small></article>
+      <article class="stat"><div class="stat-top">Overdue amount <span class="stat-icon red">!</span></div><strong>₹18,400</strong><small class="negative">3 invoices need attention</small></article>
+    </section>
+    <section class="panel" id="invoices">
+      <div class="panel-head"><div><h2>Recent invoices</h2><p class="muted">Track and manage your latest payments.</p></div><button class="secondary" id="exportBtn">↓ Export</button></div>
+      <div class="toolbar"><div class="tabs"><button class="tab active" data-filter="all">All invoices <span>12</span></button><button class="tab" data-filter="Paid">Paid</button><button class="tab" data-filter="Pending">Pending</button><button class="tab" data-filter="Overdue">Overdue</button></div><input id="search" placeholder="⌕  Search invoice or client..." aria-label="Search invoices"></div>
+      <div class="table-wrap"><table><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>INVOICE</th><th>CLIENT</th><th>ISSUE DATE</th><th>DUE DATE</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="invoiceRows">
+      <tr data-status="Paid"><td><input type="checkbox"></td><td><strong>#INV-2026-024</strong></td><td><div class="client"><span class="client-avatar a1">AM</span><span>Arjun Mehta<small>arjun@email.com</small></span></div></td><td>02 Dec 2026</td><td>09 Dec 2026</td><td class="amount">₹24,000</td><td><span class="pill paid">● Paid</span></td><td><button class="more" data-invoice="INV-2026-024">•••</button></td></tr>
+      <tr data-status="Pending"><td><input type="checkbox"></td><td><strong>#INV-2026-023</strong></td><td><div class="client"><span class="client-avatar a2">SK</span><span>Simran Kaur<small>simran@studio.in</small></span></div></td><td>01 Dec 2026</td><td>15 Dec 2026</td><td class="amount">₹18,500</td><td><span class="pill pending">● Pending</span></td><td><button class="more" data-invoice="INV-2026-023">•••</button></td></tr>
+      <tr data-status="Overdue"><td><input type="checkbox"></td><td><strong>#INV-2026-022</strong></td><td><div class="client"><span class="client-avatar a3">RK</span><span>Rohan Khanna<small>rohan@khanna.co</small></span></div></td><td>18 Nov 2026</td><td>02 Dec 2026</td><td class="amount">₹12,400</td><td><span class="pill overdue">● Overdue</span></td><td><button class="more" data-invoice="INV-2026-022">•••</button></td></tr>
+      <tr data-status="Paid"><td><input type="checkbox"></td><td><strong>#INV-2026-021</strong></td><td><div class="client"><span class="client-avatar a4">NS</span><span>Neha Sharma<small>neha@design.in</small></span></div></td><td>15 Nov 2026</td><td>25 Nov 2026</td><td class="amount">₹32,000</td><td><span class="pill paid">● Paid</span></td><td><button class="more" data-invoice="INV-2026-021">•••</button></td></tr>
+      <tr data-status="Overdue"><td><input type="checkbox"></td><td><strong>#INV-2026-020</strong></td><td><div class="client"><span class="client-avatar a5">VG</span><span>Vikram Gupta<small>vikram@vgroups.com</small></span></div></td><td>10 Nov 2026</td><td>24 Nov 2026</td><td class="amount">₹6,000</td><td><span class="pill overdue">● Overdue</span></td><td><button class="more" data-invoice="INV-2026-020">•••</button></td></tr>
+      </tbody></table></div>
+      <div class="empty" id="empty" hidden>No invoices found. Try another search or filter.</div>
+      <div class="table-foot"><span>Showing <strong id="shown">5</strong> of 12 invoices</span><div><button class="page" disabled>‹</button><button class="page current">1</button><button class="page">2</button><button class="page">3</button><button class="page">›</button></div></div>
+    </section>
+    <footer>© 2026 NovaPay · Invoice management made simple <span>Privacy&nbsp;&nbsp; Help</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="detailModal" hidden><section class="modal"><button class="close" data-close>×</button><p class="eyebrow">INVOICE DETAILS</p><h2 id="modalTitle">Invoice #INV-2026-024</h2><p class="muted">A quick view of the selected invoice.</p><div class="detail-grid"><div><small>CLIENT</small><strong id="modalClient">Arjun Mehta</strong></div><div><small>AMOUNT DUE</small><strong id="modalAmount">₹24,000</strong></div><div><small>DUE DATE</small><strong id="modalDue">09 Dec 2026</strong></div><div><small>STATUS</small><strong id="modalStatus">Paid</strong></div></div><button class="primary full" data-close>Done</button></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
